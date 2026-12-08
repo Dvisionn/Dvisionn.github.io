@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darb, a path through five places · Ahmad Haj</title>
+<meta name="claude:search" content="An experimental, scroll-driven graphic design portfolio told as a walk along a path through five projects. It has a live ink shader intro, a 3D packaging box that turns as you scroll, an orbiting icon ring, a horizontal timeline, and a tatreez pattern that stitches itself. Dark and paper-toned chapters, each in its project's colours.">
+<meta name="description" content="Ahmad Haj, brand and digital designer in Barcelona. Five projects, told as one path: Sequoia, Rooz Studio, Darb, Al-Alamain Café and a wedding songbook.">
+<meta property="og:title" content="Darb, a path through five places · Ahmad Haj">
+<meta property="og:description" content="Every brand is a path from a story to an object.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/v3.css">
+</head>
+<body class="is-loading">
+
+<div class="loader" aria-hidden="true">
+  <div class="loader__ar">درب</div>
+  <div class="loader__n"><span data-count>0</span></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="Ahmad Haj, back to the start">
+    <svg viewBox="0 0 1092 1025" fill="currentColor" aria-hidden="true"><path d="M687 142c-54.7 0-142 87.3-142 142 0-54.7-87.3-142-142-142 54.7 0 142-87.3 142-142 0 54.7 87.3 142 142 142Z"/><path d="M687 881c-54.7 0-142 87.3-142 142 0-54.7-87.3-142-142-142 54.7 0 142-87.3 142-142 0 54.7 87.3 142 142 142Z"/><rect y="413" width="1092" height="198"/></svg>
+    <span>Ahmad Haj</span>
+  </a>
+  <nav class="top__nav" aria-label="Main">
+    <a href="#sequoia">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<nav class="path" aria-label="Stations">
+  <svg class="path__line" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true"><line x1="1" y1="0" x2="1" y2="100" class="bg"/><line x1="1" y1="0" x2="1" y2="100" class="fg"/></svg>
+  <ol>
+    <li><a href="#sequoia"><i></i><b>١</b><span>Sequoia</span></a></li>
+    <li><a href="#rooz"><i></i><b>٢</b><span>Rooz Studio</span></a></li>
+    <li><a href="#darb"><i></i><b>٣</b><span>Darb</span></a></li>
+    <li><a href="#alamain"><i></i><b>٤</b><span>Al-Alamain Café</span></a></li>
+    <li><a href="#wedding"><i></i><b>٥</b><span>Wedding Songbook</span></a></li>
+  </ol>
+</nav>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-theme="paper">
+  <canvas class="hero__ink" aria-hidden="true"></canvas>
+  <div class="hero__ar" aria-hidden="true">درب</div>
+  <h1 class="hero__title">
+    <span class="ln"><span>Every brand</span></span>
+    <span class="ln"><span>is a path</span></span>
+    <span class="ln"><span>from a story</span></span>
+    <span class="ln"><span>to an object.</span></span>
+  </h1>
+  <div class="hero__foot">
+    <p>Ahmad Haj<br>Brand and digital designer, Barcelona</p>
+    <p class="hero__cue"><span>Five places, one path</span><i aria-hidden="true"></i></p>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto" data-theme="paper">
+  <p class="mono">Darb, درب: path, or road</p>
+  <p class="manifesto__text" data-words>It's the name a grandson gave his family's house from 1938 when he got it back. It's also the shape of my work: start from a story, draw it out by hand where it needs a hand, and follow it until it becomes something people can hold. A box on a pharmacy shelf. A wall in a gym. A cup. A sign for a café that no longer exists. A book a whole room can sing from.</p>
+</section>
+
+<!-- ============ ١ SEQUOIA ============ -->
+<section class="station st-sequoia" id="sequoia" data-theme="sequoia">
+  <header class="st-head">
+    <p class="st-num"><b>١</b><span>Station one · Print and packaging · 2025</span></p>
+    <h2 class="st-title" data-split>Sequoia</h2>
+    <p class="st-line">Closer to a lab than a health-food aisle.</p>
+  </header>
+
+  <div class="seq-intro">
+    <p class="big">Sequoia builds liposomal delivery systems. Their whole argument is that most supplements never actually reach the cell.</p>
+    <p>That gave the packaging its job. Not to shout about ingredients, which is what the shelf around it already does, but to look like something engineered.</p>
+  </div>
+
+  <div class="seq-pin">
+    <div class="seq-stage">
+      <canvas class="seq-canvas" aria-label="A 3D model of the Lipo For Me box, built from its flat dieline, turning as you scroll"></canvas>
+      <div class="seq-shadow" aria-hidden="true"></div>
+      <p class="seq-tag mono" aria-hidden="true">Lipo For Me · built from the flat dieline</p>
+    </div>
+    <ol class="seq-steps">
+      <li class="on"><span class="mono">Front</span><p>The name of the kit is the largest thing on the box. Everything else waits its turn.</p></li>
+      <li><span class="mono">Top face</span><p>The product list sits on the top face, so the contents read from above when the boxes are stacked.</p></li>
+      <li><span class="mono">Back</span><p>One stock, one typeface, one accent colour per product, and a lot of empty space.</p></li>
+      <li><span class="mono">Side</span><p>Set in Hebrew and English. The die is identical across all five kits.</p></li>
+    </ol>
+  </div>
+
+  <div class="seq-range">
+    <div class="seq-range__head">
+      <h3>Five people, one shelf</h3>
+      <p>Each kit bundles supplements aimed at one thing. The range had to separate without splitting: what changes is the name, the Hebrew line beneath it, and a single accent colour carried by one small icon.</p>
+    </div>
+    <div class="hrail" data-hrail>
+      <div class="hrail__track">
+        <figure style="--acc:#e8836c"><img width="1800" height="1313" src="../img/sequoia/kit-for-me.jpg" alt="Lipo For Me kit" loading="lazy"><figcaption><b>Lipo For Me</b>Metabolism and detox. Coral and a flame.</figcaption></figure>
+        <figure style="--acc:#4d79c7"><img width="1800" height="1313" src="../img/sequoia/kit-for-him.jpg" alt="Lipo For Him kit" loading="lazy"><figcaption><b>Lipo For Him</b>Men's energy. Blue and the male glyph.</figcaption></figure>
+        <figure style="--acc:#ee9e90"><img width="1800" height="1313" src="../img/sequoia/kit-for-her.jpg" alt="Lipo For Her kit" loading="lazy"><figcaption><b>Lipo For Her</b>Hormone balance. Salmon and the female glyph.</figcaption></figure>
+        <figure style="--acc:#8a8a8a"><img width="1800" height="1313" src="../img/sequoia/kit-for-us.jpg" alt="Lipo For Us kit" loading="lazy"><figcaption><b>Lipo For Us</b>Fertility, for couples. The two glyphs interlocked.</figcaption></figure>
+        <figure style="--acc:#8c6cc9"><img width="1800" height="1313" src="../img/sequoia/kit-for-life.jpg" alt="Lipo For Life kit" loading="lazy"><figcaption><b>Lipo For Life</b>Pregnancy. Violet and a pair of sparks.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="seq-wish">
+    <figure class="par" data-speed="-0.12"><img width="933" height="1400" src="../img/sequoia/make-a-wish-tote.jpg" alt="Sequoia tote bag filled with product cartons and amber bottles, with a pink Make-A-Wish card" loading="lazy"></figure>
+    <div>
+      <p class="mono">Campaign</p>
+      <h3>Make-A-Wish</h3>
+      <p>A collaboration between Sequoia and Make-A-Wish, the children's charity. Products packed into a printed tote with a card, sold as one set.</p>
+      <ul class="reels">
+        <li><a href="https://www.instagram.com/reel/DNfoK7BMsib/" target="_blank" rel="noopener">Reel one ↗</a></li>
+        <li><a href="https://www.instagram.com/reel/DKWmx0BCHF5/" target="_blank" rel="noopener">Reel two ↗</a></li>
+        <li><a href="https://www.instagram.com/reel/DQJtx_PjCLk/" target="_blank" rel="noopener">Reel three ↗</a></li>
+        <li><a href="https://www.instagram.com/reel/DIWEEeJMzX2/" target="_blank" rel="noopener">Reel four ↗</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ٢ ROOZ ============ -->
+<section class="station st-rooz" id="rooz" data-theme="rooz">
+  <header class="st-head">
+    <p class="st-num"><b>٢</b><span>Station two · Identity, icons, environmental graphics · 2024</span></p>
+    <h2 class="st-title" data-split>Rooz Studio</h2>
+    <p class="st-line">Green on black, and nothing else.</p>
+  </header>
+
+  <div class="orbit-pin">
+    <div class="orbit">
+      <div class="orbit__ring">
+        <figure><img width="700" height="700" src="../img/rooz/icon-yoga.jpg" alt="Strength icon"><figcaption>Strength</figcaption></figure>
+        <figure><img width="700" height="700" src="../img/rooz/icon-pilates-icon.jpg" alt="Pilates icon"><figcaption>Pilates</figcaption></figure>
+        <figure><img width="700" height="700" src="../img/rooz/icon-power.jpg" alt="Yoga icon"><figcaption>Yoga</figcaption></figure>
+        <figure><img width="700" height="700" src="../img/rooz/icon-trampoline.jpg" alt="Trampoline cardio icon"><figcaption>Trampoline</figcaption></figure>
+        <figure><img width="700" height="700" src="../img/rooz/icon-weightlifting.jpg" alt="Weightlifting icon"><figcaption>Weightlifting</figcaption></figure>
+        <figure><img width="700" height="700" src="../img/rooz/icon-app.jpg" alt="App icon"><figcaption>App</figcaption></figure>
+        <figure><img width="700" height="700" src="../img/rooz/icon-merch-08.jpg" alt="Merch icon"><figcaption>Merch</figcaption></figure>
+      </div>
+      <img width="1000" height="1000" class="orbit__core" src="../img/rooz/symbol.jpg" alt="Rooz Studio symbol: a figure and a leaf sharing one stroke">
+    </div>
+    <div class="orbit-text">
+      <p class="orbit-text__a"><span class="mono">The mark</span>A figure and a leaf sharing a single stroke, drawn so the two never quite separate. The head reads as a seed, the raised arm reads as a stem.</p>
+      <p class="orbit-text__b"><span class="mono">The system</span>One icon per class the studio runs. Same weight of line, same circle, so a new class only needs one more drawing rather than a new system.</p>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Wall graphics from the studio: Sweat is just fat crying. Excuses are the enemies of progress. Hydrate and regenerate.">
+    <div class="marquee__row" data-dir="1"><span>Sweat is just fat crying</span><span>Excuses are the enemies of progress</span><span>Hydrate and regenerate</span><span>Sweat is just fat crying</span><span>Excuses are the enemies of progress</span><span>Hydrate and regenerate</span></div>
+    <div class="marquee__row" data-dir="-1"><span>Hydrate and regenerate</span><span>Sweat is just fat crying</span><span>Excuses are the enemies of progress</span><span>Hydrate and regenerate</span><span>Sweat is just fat crying</span><span>Excuses are the enemies of progress</span></div>
+  </div>
+
+  <div class="rooz-wall">
+    <p class="rooz-wall__lead">Wall graphics run through the studio at the points where people stop moving. The mark works as a stamp on a bottle at eight millimetres and as a two-metre cut vinyl on a wall.</p>
+    <div class="mosaic">
+      <figure class="par m1" data-speed="0.10"><video muted loop playsinline preload="metadata" poster="../video/rooz-space-poster.jpg" data-autoplay aria-label="Walk past the Rooz Studio wall graphics" width="720" height="1280"><source src="../video/rooz-space.webm" type="video/webm"><source src="../video/rooz-space.mp4" type="video/mp4"></video></figure>
+      <figure class="par m2" data-speed="-0.08"><img width="1200" height="1600" src="../img/rooz/wall-graphic.jpg" alt="Wall graphic reading Sweat is just fat crying, in the free weights area" loading="lazy"></figure>
+      <figure class="par m3" data-speed="0.18"><img width="1200" height="1600" src="../img/rooz/tote.jpg" alt="Black Rooz Studio tote bag carried on the shoulder" loading="lazy"></figure>
+      <figure class="par m4" data-speed="-0.15"><img width="1200" height="1600" src="../img/rooz/bottle-dark.jpg" alt="Rooz Studio water bottle on a dark towel" loading="lazy"></figure>
+      <figure class="par m5" data-speed="0.06"><img width="1200" height="1600" src="../img/rooz/towel.jpg" alt="Grey Rooz Studio towel with embroidered logo" loading="lazy"></figure>
+      <figure class="par m6" data-speed="-0.04"><img width="1000" height="1326" src="../img/rooz/instagram-highlights.jpg" alt="The Rooz Studio Instagram profile, with the class icons as story highlight covers" loading="lazy"></figure>
+    </div>
+    <p class="rooz-wall__foot">Tote bags, towels and bottles: the parts of the identity that leave the building. A small studio cannot afford a palette it has to explain.</p>
+  </div>
+</section>
+
+<!-- ============ ٣ DARB ============ -->
+<section class="station st-darb" id="darb" data-theme="darb">
+  <header class="st-head">
+    <p class="st-num"><b>٣</b><span>Station three · Logotype, Arabic lettering, packaging, signage · 2025</span></p>
+    <h2 class="st-title" data-split>Darb</h2>
+    <p class="st-line">A house, eighty-seven years, one word.</p>
+  </header>
+
+  <div class="htrack-pin">
+    <div class="htrack">
+      <article class="tl"><span class="tl__y">1938</span><p>The house is built.</p></article>
+      <article class="tl"><span class="tl__y">1948</span><p>Ten years later the family who owned it are exiled to Lebanon.</p></article>
+      <article class="tl"><span class="tl__y">After</span><p>The town uses the house as a school. Later it becomes a base for a Palestinian political party. Then it sits.</p></article>
+      <article class="tl"><span class="tl__y">2025</span><p>The grandson of the original owners reclaims it legally and opens it as a café and cultural space. He calls it Darb: path, or road.</p></article>
+      <figure class="tl-img"><img width="1800" height="1013" src="../img/darb/process-1.jpg" alt="Calligraphy exercises for the Darb logotype, ink on graph paper" loading="lazy"><figcaption>The logotype is drawn, not set. A broad nib, on paper, before anything goes near a screen.</figcaption></figure>
+      <figure class="tl-img sm"><img width="1800" height="1013" src="../img/darb/process-2.jpg" alt="Broad nib study of the Darb letterforms" loading="lazy"><figcaption>Studies.</figcaption></figure>
+      <figure class="tl-img sm"><img width="1800" height="1013" src="../img/darb/process-3.jpg" alt="Refined ink drawing of the Darb logotype" loading="lazy"><figcaption>The refined drawing.</figcaption></figure>
+      <figure class="tl-logo"><img width="1400" height="933" src="../img/covers/darb.jpg" alt="Darb logotype in white on deep red, with the date 1938" loading="lazy"></figure>
+    </div>
+    <div class="htrack-bar" aria-hidden="true"><i></i></div>
+  </div>
+
+  <div class="darb-objects">
+    <p class="mono">Mockups of the identity in use</p>
+    <div class="cups">
+      <figure class="par" data-speed="-0.1"><img width="1260" height="1800" src="../img/darb/cup-dark.jpg" alt="Dark Darb takeaway cup" loading="lazy"></figure>
+      <figure class="par" data-speed="0.12"><img width="1260" height="1800" src="../img/darb/cup-light.jpg" alt="Light Darb takeaway cup with Arabic line" loading="lazy"></figure>
+      <figure class="par" data-speed="-0.04"><img width="1260" height="1800" src="../img/darb/cup-illustrated.jpg" alt="Darb cup with pomegranate and leaf illustration" loading="lazy"></figure>
+    </div>
+    <div class="darb-pair">
+      <figure class="reveal-clip"><img width="1300" height="1800" src="../img/darb/sign.jpg" alt="Round hanging Darb sign in deep red mounted on a white wall" loading="lazy"><figcaption>Hanging sign, street side.</figcaption></figure>
+      <figure class="reveal-clip"><img width="1800" height="1200" src="../img/darb/sugar-packets.jpg" alt="Darb loyalty card in kraft, with the mark and a tatreez border" loading="lazy"><figcaption>Loyalty card in kraft, with a tatreez border.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ٤ AL-ALAMAIN ============ -->
+<section class="station st-alamain" id="alamain" data-theme="alamain">
+  <header class="st-head">
+    <p class="st-num"><b>٤</b><span>Station four · Exhibition identity, Arabic and Hebrew lettering · 2025</span></p>
+    <h2 class="st-title" data-split>Al-Alamain Café</h2>
+    <p class="st-line">A proposal, not a finding.</p>
+  </header>
+
+  <div class="al-open">
+    <figure class="al-video"><video muted loop playsinline preload="metadata" poster="../video/alamain-hero-poster.jpg" data-autoplay aria-label="Slow pan across the Al-Alamain Café exhibition install at Beit Barakat, Jaffa" width="720" height="1280"><source src="../video/alamain-hero.webm" type="video/webm"><source src="../video/alamain-hero.mp4" type="video/mp4"></video><figcaption>Exhibition install, Beit Barakat, Jaffa. Curated by Fadi Farr and Karim Yahya.</figcaption></figure>
+    <div class="al-story">
+      <p class="big">The café stood on the north bank of the Auja river, by the Jerisha bridge. It served the village of Shaykh Muwannis.</p>
+      <p>It belonged to Ibrahim Baidas. The village drew part of its income from tolls on the bridge, so the café was never only a café. It was the point where the village met everyone passing through. In 1948 it was destroyed.</p>
+      <p>Designers were asked to imagine the identity the café might have had. Not to reconstruct it, because almost nothing survives, but to build something plausible for the period.</p>
+      <div class="al-archive">
+        <figure class="par" data-speed="0.08"><img width="1591" height="1129" src="../img/alamain/archive-cafe.jpg" alt="Archival photograph taken inside Al-Alamain Café in 1942" loading="lazy"><figcaption>Inside the café, 1942.</figcaption></figure>
+        <figure class="par" data-speed="-0.06"><img width="1190" height="586" src="../img/alamain/archive-clipping.jpg" alt="Newspaper clipping advertising Al-Alamain on the bank of the Auja river" loading="lazy"><figcaption>“Al-Alamain grounds, on the bank of the Auja.”</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="bridge-pin">
+    <div class="bridge">
+      <img width="1600" height="1135" class="bridge__a" src="../img/alamain/ref-bridge.jpg" alt="Archival photograph of camels crossing the Jerisha bridge">
+      <img width="1600" height="1114" class="bridge__b" src="../img/alamain/ref-bridge-2.jpg" alt="High contrast treatment of the bridge photograph used to build the mark">
+      <img width="1600" height="1600" class="bridge__c" src="../img/alamain/logo.jpg" alt="Al-Alamain Café logotype: hand-drawn Arabic and Hebrew lettering above and below the bridge">
+    </div>
+    <ol class="bridge-cap">
+      <li class="on">The Jerisha bridge, from a photograph of the twenties.</li>
+      <li>Traced down to a black and white silhouette.</li>
+      <li>Arabic above, Hebrew below, the bridge holding the two apart and together. Drawn by hand, printed with wear built in.</li>
+    </ol>
+  </div>
+
+  <div class="fan">
+    <figure><img width="1800" height="1080" src="../img/alamain/sign-arabic.jpg" alt="Arabic sign for Al-Alamain Café" loading="lazy"><figcaption>Arabic</figcaption></figure>
+    <figure><img width="1800" height="1080" src="../img/alamain/sign-bilingual.jpg" alt="Bilingual Arabic and Hebrew sign for Al-Alamain Café" loading="lazy"><figcaption>Bilingual</figcaption></figure>
+    <figure><img width="1800" height="1080" src="../img/alamain/sign-hebrew.jpg" alt="Hebrew sign for Al-Alamain Café" loading="lazy"><figcaption>Hebrew</figcaption></figure>
+  </div>
+
+  <div class="board-pin">
+    <div class="board"><img width="2000" height="1636" src="../img/alamain/exhibition-board-warm.jpg" alt="Process board shown in the exhibition, set in Arabic and Hebrew, running from research through references and drafts to the final lockups" loading="lazy"></div>
+    <p class="board-cap"><span class="mono">The process board</span>Read right to left across four columns: research, what the references gave up, building the mark, results. The accounts of the café contradict each other. I kept the roughness rather than designing it out.</p>
+  </div>
+</section>
+
+<!-- ============ ٥ WEDDING ============ -->
+<section class="station st-wedding" id="wedding" data-theme="wedding">
+  <header class="st-head">
+    <p class="st-num"><b>٥</b><span>Station five · Editorial design, Arabic typesetting, print · 2024</span></p>
+    <h2 class="st-title" data-split>Wedding Songbook</h2>
+    <p class="st-line">So a whole room can carry a whole song.</p>
+  </header>
+
+  <div class="stitch-pin">
+    <div class="stitch-copy">
+      <p class="big">The client wanted his guests to sing together. So we printed them a book.</p>
+      <p>Traditional Palestinian wedding songs: the henna night, the zaffeh, the bride leaving her family's house. The borders and the cover motif are drawn from tatreez, the cross-stitch worked on thobs and cushion covers.</p>
+      <p>Cross-stitch is already a grid, so it sits against type without any argument.</p>
+      <p class="mono stitch-count"><span data-stitches>0</span> stitches</p>
+    </div>
+    <div class="stitch-frame">
+      <canvas class="stitch" aria-label="A tatreez reference chart for a qabbeh chest panel, re-stitched one cross at a time as you scroll"></canvas>
+      <p class="mono">One of the reference charts, re-stitched as you scroll</p>
+    </div>
+  </div>
+
+  <div class="book">
+    <figure class="tilt"><img width="1500" height="1125" src="../img/wedding/cover.jpg" alt="Wedding songbook covers stacked, cream paper with a red tatreez motif" loading="lazy"></figure>
+    <figure class="tilt"><img width="1800" height="1350" src="../img/wedding/spread.jpg" alt="Interior spread with two songs inside red tatreez borders" loading="lazy"></figure>
+  </div>
+  <p class="wed-quote" data-words>Printed to be used at one event, then kept.</p>
+</section>
+
+<!-- ============ OUTRO ============ -->
+<section class="outro" id="contact" data-theme="ink">
+  <p class="mono">The path continues</p>
+  <h2 class="outro__title"><span>Let's draw</span><span>the next one.</span></h2>
+  <a class="outro__mail" href="mailto:ahmd.h4j@gmail.com">ahmd.h4j@gmail.com</a>
+  <div class="outro__row">
+    <a href="https://www.linkedin.com/in/ahmad-haj-867776345" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://dvisionn.github.io/v2/" target="_blank" rel="noopener">Classic portfolio ↗</a>
+    <a href="https://dvisionn.github.io/Ahmad-Haj-UX/" target="_blank" rel="noopener">UX portfolio ↗</a>
+    <span>Illustrator · Photoshop · InDesign · Premiere Pro</span>
+    <span>Arabic · English · Spanish</span>
+  </div>
+  <div class="outro__ar" aria-hidden="true">درب</div>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+<script type="module" src="js/v3.js"></script>
+</body>
+</html>
