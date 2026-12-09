@@ -61,6 +61,40 @@
     });
   }
 
+
+  /* footer email: copy to clipboard instead of opening a mail app */
+  var mail = document.querySelector('.contact .big');
+  if (mail) {
+    var addr = mail.textContent.trim();
+    var tip = document.createElement('span');
+    tip.className = 'copied';
+    tip.setAttribute('role', 'status');
+    tip.setAttribute('aria-live', 'polite');
+    mail.insertAdjacentElement('afterend', tip);
+    mail.setAttribute('title', 'Click to copy');
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = addr; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    };
+    var shown;
+    var say = function (msg) {
+      tip.textContent = msg; tip.classList.add('on');
+      clearTimeout(shown); shown = setTimeout(function () { tip.classList.remove('on'); }, 2200);
+    };
+    mail.addEventListener('click', function (e) {
+      e.preventDefault();
+      var done = function () { say('Email copied to clipboard'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(done, function () { fallback() ? done() : (window.location.href = 'mailto:' + addr); });
+      } else if (fallback()) { done(); } else { window.location.href = 'mailto:' + addr; }
+    });
+  }
+
   var items = document.querySelectorAll('.rv');
   if (!('IntersectionObserver' in window) || reduce) {
     items.forEach(function (el) { el.classList.add('in'); });

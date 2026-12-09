@@ -297,3 +297,8 @@ ul { padding: 0; list-style: none; }
 .about dl { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 1000px) { .about dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .about dl { grid-template-columns: minmax(0, 1fr); } }
+
+/* copied-to-clipboard note under the footer email */
+.contact .copied { display: block; height: 1.4rem; margin-top: .8rem; font-size: .9rem; color: #b9b4aa; opacity: 0; transform: translateY(4px); transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.contact .copied.on { opacity: 1; transform: none; }
+.contact .big { cursor: copy; }
