@@ -292,3 +292,8 @@ ul { padding: 0; list-style: none; }
 .rail-btn.next-btn { right: max(.75rem, calc(var(--gut) - 26px)); }
 .rail-btn[hidden] { display: grid; opacity: 0; pointer-events: none; }
 @media (max-width: 600px) { .rail-btn { width: 44px; height: 44px; } }
+
+/* about: facts only, in one row */
+.about dl { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .about dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .about dl { grid-template-columns: minmax(0, 1fr); } }
