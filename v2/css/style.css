@@ -70,7 +70,7 @@ ul { padding: 0; list-style: none; }
   font: 500 clamp(2.2rem, 5.2vw, 4.9rem)/1.04 var(--serif);
   letter-spacing: -.018em; text-wrap: balance;
 }
-.hero h1 em { color: var(--mute); font-style: normal; }
+.hero h1 em { color: inherit; font-style: normal; }
 .hero .meta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(2.5rem, 6vh, 4.5rem); }
 .hero .meta p:last-child { color: var(--ink); }
 .meta div { display: grid; gap: .3rem; font-size: .95rem; }
