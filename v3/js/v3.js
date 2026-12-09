@@ -52,7 +52,10 @@ if (!reduce && window.Lenis) {
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
-const scrollToY = (y, d = 0.7) => (lenis ? lenis.scrollTo(y, { duration: d }) : window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }));
+const scrollToY = (y, d = 0.7, done) => {
+  if (lenis) lenis.scrollTo(y, { duration: d, onComplete: done });
+  else { window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); if (done) setTimeout(done, d * 1000 + 100); }
+};
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const t = $(a.getAttribute('href'));
   if (!t) return;
@@ -160,26 +163,29 @@ function videos() {
    once you leave a resting point by a little, the next step plays in full,
    and when scrolling stops the page settles on that step. */
 function stepper(trigger, count, onStep, per = 0.5) {
-  let cur = -1, timer = 0;
+  let cur = -1, timer = 0, unlockT = 0, locked = false;
   const go = (i, dir) => { if (i !== cur) { const prev = cur; cur = i; onStep(i, dir, prev); } };
   go(0, 1);
   if (reduce) return;
   ScrollTrigger.create({
     trigger, start: 'top top', end: () => '+=' + Math.round(innerHeight * per * (count - 1)), pin: true, invalidateOnRefresh: true,
     onUpdate: s => {
-      const f = s.progress * (count - 1);
-      const dir = s.direction;
-      const i = clamp(dir > 0 ? Math.ceil(f - 0.1) : Math.floor(f + 0.1), 0, count - 1);
-      go(i, dir);
+      // one step at a time: after a step changes, the rest of that flick is ignored for a moment,
+      // so a fast scroll cannot skip a step; when scrolling stops the page settles on the step
+      if (!locked) {
+        const f = s.progress * (count - 1);
+        const i = clamp(s.direction > 0 ? Math.ceil(f - 0.1) : Math.floor(f + 0.1), 0, count - 1);
+        if (i !== cur) { go(cur + Math.sign(i - cur), s.direction); locked = true; clearTimeout(unlockT); unlockT = setTimeout(() => { locked = false; }, 550); }
+      }
       clearTimeout(timer);
       timer = setTimeout(() => {
         if (!s.isActive) return;
         const y = s.start + (s.end - s.start) * cur / (count - 1);
         if (Math.abs(window.scrollY - y) > 2) scrollToY(y, 0.6);
-      }, 160);
+      }, 140);
     },
-    onLeaveBack: () => go(0, -1),
-    onLeave: () => go(count - 1, 1)
+    onLeaveBack: () => { locked = false; go(0, -1); },
+    onLeave: () => { locked = false; go(count - 1, 1); }
   });
 }
 const toggleOn = (list, i) => list.forEach((el, j) => el.classList.toggle('on', j === i));
