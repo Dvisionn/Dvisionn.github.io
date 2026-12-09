@@ -326,21 +326,24 @@ function darb() {
   });
   const setYear = (yi, instant) => cols.forEach(c => gsap.to(c.el, { yPercent: -100 * c.map[yi], duration: instant ? 0 : 0.8, ease: 'power3.inOut' }));
   const yIndex = i => years.indexOf(steps[i]);
-  gsap.set(word, { yPercent: 100 });
+  gsap.set(word, { yPercent: 100, opacity: 0 });
+  // the year and the word never share the slot: the outgoing one leaves first, then the other comes in
+  const out = (el, to) => gsap.to(el, { yPercent: to, opacity: 0, duration: 0.36, ease: 'power2.in' });
+  const enter = (el, from) => gsap.fromTo(el, { yPercent: from, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, delay: 0.38, ease: 'power3.out' });
   stepper('.years-pin', steps.length, (i, dir, prev) => {
     toggleOn(texts, i);
-    const ease = 'power3.inOut', duration = 0.8;
     if (prev < 0) { setYear(yIndex(i), true); return; }
-    const wasWord = steps[prev] === null, isWord = steps[i] === null;
-    if (isWord) {
-      gsap.to(wrap, { yPercent: dir > 0 ? -100 : 100, duration, ease });
-      gsap.fromTo(word, { yPercent: dir > 0 ? 100 : -100 }, { yPercent: 0, duration, ease });
-    } else if (wasWord) {
+    const up = dir > 0 ? -100 : 100, from = -up;
+    const wordIn = gsap.getProperty(word, 'opacity') > 0.01, yearFull = gsap.getProperty(wrap, 'opacity') > 0.99 && Math.abs(gsap.getProperty(wrap, 'yPercent')) < 1;
+    gsap.killTweensOf([word, wrap]);
+    if (steps[i] === null) {
+      out(wrap, up);
+      enter(word, from);
+    } else if (wordIn || !yearFull) {
+      out(word, up);
       setYear(yIndex(i), true);
-      gsap.to(word, { yPercent: dir > 0 ? -100 : 100, duration, ease });
-      gsap.fromTo(wrap, { yPercent: dir > 0 ? 100 : -100 }, { yPercent: 0, duration, ease });
+      enter(wrap, from);
     } else {
-      gsap.to(wrap, { yPercent: 0, duration: 0.3 });
       setYear(yIndex(i));
     }
   }, 0.5);
