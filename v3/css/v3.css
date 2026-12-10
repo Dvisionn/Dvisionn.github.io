@@ -57,10 +57,10 @@ figcaption { margin-top: .7rem; font-size: .92rem; line-height: 1.45; color: var
 /* ---------- loader ---------- */
 .loader { position: fixed; inset: 0; z-index: 100; background: var(--ink); color: var(--paper); display: grid; place-items: center; transition: clip-path 1.1s cubic-bezier(.76, 0, .24, 1); clip-path: inset(0 0 0 0); }
 .loader__mark { width: clamp(3.5rem, 8vw, 6rem); height: auto; overflow: visible; }
-/* each star makes one full turn in 0.5 s, then rests 0.5 s; the second star starts 0.5 s after the first,
+/* each star makes one full turn in 1 s, then rests 1 s; the second star starts 1 s after the first,
    so they take turns */
-.loader .star { transform-box: fill-box; transform-origin: center; animation: spin 1s infinite; }
-.loader .star--b { animation-delay: .5s; }
+.loader .star { transform-box: fill-box; transform-origin: center; animation: spin 2s infinite; }
+.loader .star--b { animation-delay: 1s; }
 @keyframes spin {
   0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
   50%, 100% { transform: rotate(360deg); }
