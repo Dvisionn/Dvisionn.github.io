@@ -63,7 +63,10 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const t = $(a.getAttribute('href'));
   if (!t) return;
   e.preventDefault();
-  lenis ? lenis.scrollTo(t, { duration: 1.6 }) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  window.__jumping = true;
+  const end = () => { window.__jumping = false; };
+  if (lenis) lenis.scrollTo(t, { duration: 1.6, onComplete: end });
+  else { t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(end, 1800); }
 }));
 
 /* ---------------------------------------------------------- cursor */
@@ -175,8 +178,9 @@ function stepper(trigger, count, onStep, per) {
   const go = (i, dir) => { if (i !== cur) { const prev = cur; cur = i; onStep(i, dir, prev); } };
   go(0, 1);
   if (reduce) return;
+  if (isTouch) return touchStepper(trigger, count, go, () => cur);
   ScrollTrigger.create({
-    trigger, start: 'top top', end: () => '+=' + Math.round(innerHeight * per * (count - 1)), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+    trigger, start: 'top top', end: () => '+=' + Math.round(innerHeight * per * (count - 1)), pin: true, invalidateOnRefresh: true,
     onUpdate: s => {
       if (!locked) {
         const f = s.progress * (count - 1);
@@ -195,6 +199,50 @@ function stepper(trigger, count, onStep, per) {
     },
     onLeaveBack: () => { locked = false; go(0, -1); },
     onLeave: () => { locked = false; go(count - 1, 1); }
+  });
+}
+/* On phones a flick keeps scrolling after the finger lifts, so scroll distance can't be trusted.
+   Instead, when a stepped block reaches the top it holds the page still: each swipe up or down
+   moves one step, and a swipe past the first or last step lets the page carry on. */
+function touchStepper(trigger, count, go, getCur) {
+  let st, held = false, fresh = false, y0 = 0, raf = 0, last = 0;
+  const yAt = i => Math.round(st.start + (st.end - st.start) * i / (count - 1));
+  const keep = () => {           // pins the scroll position while held, which also stops any flick
+    if (!held) return;
+    const y = yAt(getCur());
+    if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+    raf = requestAnimationFrame(keep);
+  };
+  const engage = i => {
+    if (held || window.__jumping) return;
+    held = true; go(i, i ? -1 : 1);
+    if (lenis) lenis.stop();
+    window.scrollTo(0, yAt(i));
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(keep);
+  };
+  const release = y => {
+    held = false; cancelAnimationFrame(raf);
+    if (lenis) lenis.start();
+    window.scrollTo(0, y);
+  };
+  addEventListener('touchstart', e => { y0 = e.touches[0].clientY; fresh = held; }, { passive: true });
+  addEventListener('touchmove', e => { if (held && e.cancelable) e.preventDefault(); }, { passive: false });
+  addEventListener('touchend', e => {
+    if (!held || !fresh) return;   // only swipes that start while the block is held count
+    const dy = y0 - e.changedTouches[0].clientY;
+    if (Math.abs(dy) < 24 || performance.now() - last < 380) return;
+    last = performance.now();
+    const dir = dy > 0 ? 1 : -1, next = getCur() + dir;
+    if (next < 0) return release(yAt(0) - 4);
+    if (next > count - 1) return release(yAt(count - 1) + 4);
+    go(next, dir);
+  }, { passive: true });
+  st = ScrollTrigger.create({
+    trigger, start: 'top top', end: () => '+=' + Math.round(innerHeight * 0.4 * (count - 1)), pin: true, invalidateOnRefresh: true,
+    onEnter: () => engage(0),
+    onEnterBack: () => engage(count - 1),
+    onLeave: () => { if (!held) go(count - 1, 1); },
+    onLeaveBack: () => { if (!held) go(0, -1); }
   });
 }
 const toggleOn = (list, i) => list.forEach((el, j) => el.classList.toggle('on', j === i));
@@ -304,7 +352,7 @@ function rooz() {
   const lis = $$('.icons__row li');
   const mm = gsap.matchMedia();
   mm.add('(min-width: 901px)', () => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.icons-pin', start: 'top top', end: '+=170%', pin: true, anticipatePin: 1, scrub: 0.6 } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.icons-pin', start: 'top top', end: '+=170%', pin: true, scrub: 0.6 } });
     tl.from('.icons__core', { scale: 0.6, opacity: 0, duration: 0.15, ease: 'power2.out' }, 0);
     lis.forEach((li, i) => {
       const at = 0.12 + i * 0.075;
@@ -426,7 +474,7 @@ async function wedding() {
     shown = n;
   };
   type(0);
-  ScrollTrigger.create({ trigger: '.stitch-pin', start: 'top top', end: '+=200%', pin: true, anticipatePin: 1, scrub: true,
+  ScrollTrigger.create({ trigger: '.stitch-pin', start: 'top top', end: '+=200%', pin: true, scrub: true,
     onUpdate: s => { draw(s.progress * 1.08 * cells.length); type(s.progress * 1.12); },
     onRefresh: s => { shown = -1; type(s.progress * 1.12); } });
   $$('.tilt').forEach(el => {
