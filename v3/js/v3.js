@@ -6,6 +6,9 @@ const gsap = window.gsap;
 const ScrollTrigger = window.ScrollTrigger;
 gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ overwrite: 'auto' });
+// on phones the address bar hides and shows while scrolling, which changes the window height;
+// recalculating every pinned section at that moment makes content jump and overlap, so skip it
+ScrollTrigger.config({ ignoreMobileResize: true });
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -77,7 +80,7 @@ function heroInk() {
   const canvas = $('.hero__ink');
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false }); } catch (e) { return; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setPixelRatio(isTouch ? 0.75 : Math.min(devicePixelRatio, 1.5));
   const scene = new THREE.Scene();
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const u = { t: { value: 0 }, res: { value: new THREE.Vector2() }, mouse: { value: new THREE.Vector2(0.7, 0.4) }, spread: { value: 0 } };
@@ -173,7 +176,7 @@ function stepper(trigger, count, onStep, per) {
   go(0, 1);
   if (reduce) return;
   ScrollTrigger.create({
-    trigger, start: 'top top', end: () => '+=' + Math.round(innerHeight * per * (count - 1)), pin: true, invalidateOnRefresh: true,
+    trigger, start: 'top top', end: () => '+=' + Math.round(innerHeight * per * (count - 1)), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
     onUpdate: s => {
       if (!locked) {
         const f = s.progress * (count - 1);
@@ -301,7 +304,7 @@ function rooz() {
   const lis = $$('.icons__row li');
   const mm = gsap.matchMedia();
   mm.add('(min-width: 901px)', () => {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.icons-pin', start: 'top top', end: '+=170%', pin: true, scrub: 0.6 } });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.icons-pin', start: 'top top', end: '+=170%', pin: true, anticipatePin: 1, scrub: 0.6 } });
     tl.from('.icons__core', { scale: 0.6, opacity: 0, duration: 0.15, ease: 'power2.out' }, 0);
     lis.forEach((li, i) => {
       const at = 0.12 + i * 0.075;
@@ -401,7 +404,31 @@ async function wedding() {
   };
   size(); addEventListener('resize', size);
   if (reduce) { draw(cells.length); return; }
-  ScrollTrigger.create({ trigger: '.stitch-pin', start: 'top top', end: '+=200%', pin: true, scrub: true, onUpdate: s => draw(s.progress * 1.08 * cells.length) });
+  // the copy on the left types itself letter by letter on the same scroll as the stitching
+  const typed = $$('.stitch-copy h3, .stitch-copy p:not(.stitch-count)').map(el => {
+    const text = el.textContent;
+    el.textContent = '';
+    const chars = [];
+    text.split(' ').forEach((w, i, all) => {
+      const word = document.createElement('span'); word.className = 'tw';
+      [...w].forEach(c => { const ch = document.createElement('span'); ch.className = 'tc'; ch.textContent = c; word.appendChild(ch); chars.push(ch); });
+      el.appendChild(word);
+      if (i < all.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+    return { el, chars };
+  });
+  let shown = -1;
+  const type = f => {
+    const list = typed.filter(t => t.el.offsetParent !== null).flatMap(t => t.chars);
+    const n = Math.round(clamp(f, 0, 1) * list.length);
+    if (n === shown) return;
+    list.forEach((c, i) => c.classList.toggle('on', i < n));
+    shown = n;
+  };
+  type(0);
+  ScrollTrigger.create({ trigger: '.stitch-pin', start: 'top top', end: '+=200%', pin: true, anticipatePin: 1, scrub: true,
+    onUpdate: s => { draw(s.progress * 1.08 * cells.length); type(s.progress * 1.12); },
+    onRefresh: s => { shown = -1; type(s.progress * 1.12); } });
   $$('.tilt').forEach(el => {
     el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.02)`; });
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
@@ -410,22 +437,29 @@ async function wedding() {
 
 /* themes + project nav: created after the pins so their positions include pin spacing */
 function themes() {
-  $$('[data-theme]').forEach(sec => {
-    ScrollTrigger.create({
-      trigger: sec, start: 'top 55%', end: 'bottom 55%',
-      onToggle: s => { if (s.isActive) document.body.dataset.theme = sec.dataset.theme; }
-    });
-  });
-  document.body.dataset.theme = 'paper';
+  // colour and active number are worked out from where the page is, on every frame it moves,
+  // instead of from enter/leave events that can be missed during a fast flick or a resize
+  const secs = $$('main > section[data-theme]');
+  const ids = ['sequoia', 'rooz', 'darb', 'alamain', 'wedding'];
   const links = $$('.pnav a');
-  ScrollTrigger.create({
-    trigger: '#sequoia', endTrigger: '#wedding', start: 'top 60%', end: 'bottom 60%',
-    onToggle: s => document.body.classList.toggle('show-nav', s.isActive)
-  });
-  ['#sequoia', '#rooz', '#darb', '#alamain', '#wedding'].forEach((id, i) => ScrollTrigger.create({
-    trigger: id, start: 'top 60%', end: 'bottom 60%',
-    onToggle: s => { if (s.isActive) toggleOn(links, i); }
-  }));
+  let lastTheme = '', lastNav = -2, queued = false;
+  const update = () => {
+    queued = false;
+    const line = window.innerHeight * 0.55;
+    let theme = 'paper', nav = -1;
+    for (const sec of secs) {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) { theme = sec.dataset.theme; nav = ids.indexOf(sec.id); break; }
+    }
+    if (theme !== lastTheme) { document.body.dataset.theme = theme; lastTheme = theme; }
+    if (nav !== lastNav) { toggleOn(links, nav); document.body.classList.toggle('show-nav', nav >= 0); lastNav = nav; }
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  ScrollTrigger.addEventListener('refresh', queue);
+  if (lenis) lenis.on('scroll', queue);
+  update();
 }
 
 /* ---------------------------------------------------------- boot */
