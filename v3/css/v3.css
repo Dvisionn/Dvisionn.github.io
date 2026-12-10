@@ -118,7 +118,7 @@ body.show-nav .pnav { opacity: 1; pointer-events: auto; }
 @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 /* ---------- project frame ---------- */
-.project { position: relative; padding-bottom: clamp(5rem, 12vh, 8rem); }
+.project { position: relative; padding-bottom: clamp(14rem, 32vh, 24rem); }
 .pj-open { padding: clamp(7rem, 20vh, 13rem) var(--gut) clamp(4rem, 10vh, 7rem) var(--left); }
 .pj-meta { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.4rem; font: 400 .9rem var(--mono); color: var(--mute); }
 .pj-meta b { font: 600 1rem var(--mono); color: var(--acc-t); }
@@ -286,7 +286,7 @@ body.show-nav .pnav { opacity: 1; pointer-events: auto; }
   .stitch-frame { height: 56svh; }
   .years__text { height: 9rem; }
   .outro { padding-bottom: 8rem; }
-  .project { padding-bottom: 5rem; }
+  .project { padding-bottom: 12rem; }
 }
 
 /* ---------- reduced motion: everything visible, nothing pinned ---------- */
