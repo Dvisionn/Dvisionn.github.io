@@ -56,7 +56,11 @@ figcaption { margin-top: .7rem; font-size: .92rem; line-height: 1.45; color: var
 
 /* ---------- loader ---------- */
 .loader { position: fixed; inset: 0; z-index: 100; background: var(--ink); color: var(--paper); display: grid; place-items: center; transition: clip-path 1.1s cubic-bezier(.76, 0, .24, 1); clip-path: inset(0 0 0 0); }
-.loader__mark { width: clamp(3.5rem, 8vw, 6rem); height: auto; }
+.loader__mark { width: clamp(3.5rem, 8vw, 6rem); height: auto; overflow: visible; }
+/* each star spins on its own centre at 720 degrees per second; the second starts 500 ms after the first */
+.loader .star { transform-box: fill-box; transform-origin: center; animation: spin .5s linear infinite; }
+.loader .star--b { animation-delay: .5s; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .loader__n { position: absolute; right: var(--gut); bottom: var(--gut); font: 400 .85rem var(--mono); }
 body.is-ready .loader { clip-path: inset(0 0 100% 0); }
 
@@ -281,7 +285,7 @@ body.show-nav .pnav { opacity: 1; pointer-events: auto; }
 
 /* ---------- reduced motion: everything visible, nothing pinned ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .grain, .hero__cue i { animation: none; }
+  .grain, .hero__cue i, .loader .star { animation: none; }
   .steps-pin, .icons-pin, .stitch-pin { height: auto; padding-block: 3rem; }
   .steps-stage, .al-pin .steps-stage { height: auto; }
   .seq-stage { height: min(70svh, 600px); }
