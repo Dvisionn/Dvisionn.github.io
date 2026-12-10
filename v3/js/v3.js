@@ -162,7 +162,12 @@ function videos() {
    Pins a block and moves it one step at a time. A small scroll is enough:
    once you leave a resting point by a little, the next step plays in full,
    and when scrolling stops the page settles on that step. */
-function stepper(trigger, count, onStep, per = 0.5) {
+function stepper(trigger, count, onStep, per) {
+  // each step gets a long stretch of scroll (longer on touch, where flicks carry momentum),
+  // a step only changes once you are well into the next stretch, and after a change the rest
+  // of that gesture is ignored and the page settles back on the step, so nothing is skipped
+  per = per || (isTouch ? 1.1 : 0.8);
+  const lockMs = isTouch ? 1000 : 700;
   let cur = -1, timer = 0, unlockT = 0, locked = false;
   const go = (i, dir) => { if (i !== cur) { const prev = cur; cur = i; onStep(i, dir, prev); } };
   go(0, 1);
@@ -170,19 +175,20 @@ function stepper(trigger, count, onStep, per = 0.5) {
   ScrollTrigger.create({
     trigger, start: 'top top', end: () => '+=' + Math.round(innerHeight * per * (count - 1)), pin: true, invalidateOnRefresh: true,
     onUpdate: s => {
-      // one step at a time: after a step changes, the rest of that flick is ignored for a moment,
-      // so a fast scroll cannot skip a step; when scrolling stops the page settles on the step
       if (!locked) {
         const f = s.progress * (count - 1);
-        const i = clamp(s.direction > 0 ? Math.ceil(f - 0.1) : Math.floor(f + 0.1), 0, count - 1);
-        if (i !== cur) { go(cur + Math.sign(i - cur), s.direction); locked = true; clearTimeout(unlockT); unlockT = setTimeout(() => { locked = false; }, 550); }
+        let next = cur;
+        if (s.direction > 0 && f > cur + 0.3) next = cur + 1;
+        else if (s.direction < 0 && f < cur - 0.3) next = cur - 1;
+        next = clamp(next, 0, count - 1);
+        if (next !== cur) { go(next, next > cur ? 1 : -1); locked = true; clearTimeout(unlockT); unlockT = setTimeout(() => { locked = false; }, lockMs); }
       }
       clearTimeout(timer);
       timer = setTimeout(() => {
         if (!s.isActive) return;
         const y = s.start + (s.end - s.start) * cur / (count - 1);
         if (Math.abs(window.scrollY - y) > 2) scrollToY(y, 0.6);
-      }, 140);
+      }, isTouch ? 220 : 140);
     },
     onLeaveBack: () => { locked = false; go(0, -1); },
     onLeave: () => { locked = false; go(count - 1, 1); }
@@ -200,7 +206,7 @@ function sequoiaBox() {
     toggleOn(steps, i);
     state.tx = -i * Math.PI / 2;
     state.ty = -0.55 + Math.sin(i / 3 * Math.PI) * 0.35;
-  }, 0.45);
+  });
 
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return; }
@@ -352,14 +358,14 @@ function darb() {
     } else {
       setYear(yIndex(i));
     }
-  }, 0.5);
+  });
 }
 
 /* ---------------------------------------------------------- Al-Alamain: the process board, one step at a time */
 function alamain() {
   const frames = $$('.al-stage .frame');
   const texts = $$('.al-pin .steps-text li');
-  stepper('.al-pin', texts.length, i => { toggleOn(frames, i); toggleOn(texts, i); }, 0.45);
+  stepper('.al-pin', texts.length, i => { toggleOn(frames, i); toggleOn(texts, i); });
 }
 
 /* ---------------------------------------------------------- Wedding: stitch the tatreez */
