@@ -8,7 +8,26 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.defaults({ overwrite: 'auto' });
 // on phones the address bar hides and shows while scrolling, which changes the window height;
 // recalculating every pinned section at that moment makes content jump and overlap, so skip it
-ScrollTrigger.config({ ignoreMobileResize: true });
+ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: 'visibilitychange,DOMContentLoaded' });
+/* Re-measuring the page while a finger or a flick is still moving it (phones keep scrolling
+   after the finger lifts) leaves pinned blocks stuck in the wrong place, on top of other
+   projects. So every re-measure waits until the page has been still for a moment. */
+let refreshPending = false, refreshT = 0, touching = false, lastW = innerWidth;
+const armRefresh = () => {
+  clearTimeout(refreshT);
+  refreshT = setTimeout(() => {
+    if (touching || window.__held) return armRefresh();
+    refreshPending = false;
+    ScrollTrigger.refresh();
+  }, 450);
+};
+const requestRefresh = () => { refreshPending = true; armRefresh(); };
+addEventListener('touchstart', () => { touching = true; }, { passive: true });
+addEventListener('touchend', () => { touching = false; if (refreshPending) armRefresh(); }, { passive: true });
+addEventListener('touchcancel', () => { touching = false; }, { passive: true });
+addEventListener('scroll', () => { if (refreshPending) armRefresh(); }, { passive: true });
+addEventListener('load', requestRefresh);
+addEventListener('resize', () => { if (innerWidth !== lastW || !isTouch) { lastW = innerWidth; requestRefresh(); } });
 // a refresh always starts at the top, not where the visitor left off
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 ScrollTrigger.clearScrollMemory('manual');
@@ -223,14 +242,12 @@ function touchStepper(trigger, count, go, getCur) {
   const engage = i => {
     if (held || window.__jumping) return;
     if (window.scrollY > st.end + 40 || window.scrollY < st.start - 40) return;   // jumped past it
-    held = true; go(i, i ? -1 : 1);
-    if (lenis) lenis.stop();
+    held = window.__held = true; go(i, i ? -1 : 1);
     window.scrollTo(0, yAt(i));
     cancelAnimationFrame(raf); raf = requestAnimationFrame(keep);
   };
   const release = y => {
-    held = false; cancelAnimationFrame(raf);
-    if (lenis) lenis.start();
+    held = window.__held = false; cancelAnimationFrame(raf);
     window.scrollTo(0, y);
   };
   addEventListener('touchstart', e => { y0 = e.touches[0].clientY; fresh = held; }, { passive: true });
@@ -450,7 +467,12 @@ function darb() {
 function alamain() {
   const frames = $$('.al-stage .frame');
   const texts = $$('.al-pin .steps-text li');
-  scrubSteps('.al-pin', texts.length, f => { scrubShow(frames, f, 24); scrubShow(texts, f); });
+  // a plain crossfade, nothing slides: each picture dissolves into the next while the text swaps in place
+  const fade = (items, f, full, gone) => items.forEach((el, i) => {
+    const o = clamp((gone - Math.abs(f - i)) / (gone - full), 0, 1);
+    el.style.opacity = o; el.style.transform = 'none'; el.classList.toggle('on', o > 0.5);
+  });
+  scrubSteps('.al-pin', texts.length, f => { fade(frames, f, 0.3, 0.7); fade(texts, f, 0.38, 0.5); });
 }
 
 /* ---------------------------------------------------------- Wedding: stitch the tatreez */
@@ -554,7 +576,7 @@ drift();
 rooz();
 darb();
 alamain();
-wedding().then(() => { themes(); ScrollTrigger.refresh(); });
+wedding().then(() => { themes(); requestRefresh(); });
 
 loader().then(() => {
   document.body.classList.add('is-ready');
@@ -567,7 +589,5 @@ loader().then(() => {
   window.scrollTo(0, 0);
   if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
 });
-addEventListener('load', () => ScrollTrigger.refresh());
-let rt;
-$$('img').forEach(im => im.addEventListener('load', () => { clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 200); }));
+$$('img').forEach(im => im.addEventListener('load', requestRefresh));
 window.__st = ScrollTrigger;
