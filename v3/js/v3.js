@@ -465,14 +465,28 @@ function darb() {
 
 /* ---------------------------------------------------------- Al-Alamain: the process board, one step at a time */
 function alamain() {
-  const frames = $$('.al-stage .frame');
-  const texts = $$('.al-pin .steps-text li');
-  // a plain crossfade, nothing slides: each picture dissolves into the next while the text swaps in place
-  const fade = (items, f, full, gone) => items.forEach((el, i) => {
-    const o = clamp((gone - Math.abs(f - i)) / (gone - full), 0, 1);
-    el.style.opacity = o; el.style.transform = 'none'; el.classList.toggle('on', o > 0.5);
+  /* The process reads like a notebook: the text scrolls normally, one step at a time, and on
+     wide screens the pictures for the step you are reading sit still beside it and swap with
+     a single short fade once that step reaches the middle of the screen. Nothing is pinned
+     and the scroll is never held, so there is no half-way state to land in. On phones each
+     step simply shows its own pictures above its text. */
+  const steps = $$('.al-steps > li');
+  const stage = $('.al-stage');
+  const shown = steps.map((li, i) => {
+    const c = $('.frame', li).cloneNode(true);
+    c.querySelectorAll('img').forEach(im => { im.alt = ''; im.removeAttribute('loading'); });
+    stage.appendChild(c);
+    return c;
   });
-  scrubSteps('.al-pin', texts.length, f => { fade(frames, f, 0.3, 0.7); fade(texts, f, 0.38, 0.5); });
+  let cur = -1;
+  const set = i => { if (i === cur) return; cur = i; toggleOn(shown, i); toggleOn(steps, i); };
+  set(0);
+  steps.forEach((li, i) => ScrollTrigger.create({
+    trigger: li, start: 'top 55%', end: 'bottom 55%',
+    onToggle: s => { if (s.isActive) set(i); }
+  }));
+  if (reduce) return;
+  steps.forEach(li => { li.classList.add('rise'); ScrollTrigger.create({ trigger: li, start: 'top 85%', once: true, onEnter: () => li.classList.add('seen') }); });
 }
 
 /* ---------------------------------------------------------- Wedding: stitch the tatreez */

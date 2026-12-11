@@ -221,11 +221,10 @@ body.show-nav .pnav { opacity: 1; pointer-events: auto; }
 .al-open { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(2.5rem, 6vh, 4rem); align-items: start; }
 .al-video { max-width: 420px; }
 .al-video video { filter: sepia(.15); }
-.al-pin .steps-stage { height: min(78svh, 720px); }
 .frame { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 1.2rem; opacity: 0; transform: translateY(24px); transition: opacity .55s var(--ease), transform .55s var(--ease); }
 .frame.on { opacity: 1; transform: none; }
 .frame figure { margin: 0; }
-.scrubbed .steps-text li, .scrubbed .frame { transition: none; will-change: opacity, transform; }
+.scrubbed .steps-text li { transition: none; will-change: opacity, transform; }
 .frame figcaption { font-size: .85rem; }
 .f-one figure { width: min(100%, 600px); }
 .f-two { flex-direction: column; flex-wrap: nowrap; }
@@ -235,8 +234,6 @@ body.show-nav .pnav { opacity: 1; pointer-events: auto; }
 .f-three figure:nth-child(2) { grid-column: 1; grid-row: 1 / span 2; }
 .f-three figure:nth-child(1) { grid-column: 2; grid-row: 1; }
 .f-three figure:nth-child(3) { grid-column: 2; grid-row: 2; }
-.al-pin .steps-text h4 { font: 500 clamp(1.7rem, 2.8vw, 2.6rem)/1.1 var(--sans); letter-spacing: -.035em; margin-bottom: 1rem; }
-.al-pin .steps-text p { font-size: clamp(1.05rem, 1.3vw, 1.2rem); color: var(--mute); max-width: 40ch; }
 .al-final { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; margin-top: 1rem; }
 .al-final p:not(.note) { color: var(--mute); max-width: 44ch; }
 .al-final p + p { margin-top: 1.1rem; }
@@ -277,13 +274,10 @@ body.show-nav .pnav { opacity: 1; pointer-events: auto; }
   .pj-desc, .chapter__head, .split, .darb-intro, .al-open, .al-final, .stitch-pin, .book, .darb-pair { grid-template-columns: minmax(0, 1fr); }
   .pj-desc { gap: 1.2rem; }
   .steps-pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52svh auto; align-content: center; gap: 1rem; }
-  .steps-stage, .al-pin .steps-stage { height: 52svh; }
+  .steps-stage { height: 52svh; }
   .steps-text { height: 14rem; }
-  .al-pin .steps-text { height: 15rem; }
   .steps-text li { justify-content: flex-start; }
   .seq-pin .steps-text p { font-size: 1.45rem; }
-  .al-pin .steps-text h4 { font-size: 1.45rem; margin-bottom: .6rem; }
-  .al-pin .steps-text p { font-size: 1rem; }
   .f-two figure img { max-height: 23svh; }
   .icons-pin { height: auto; padding-block: 2rem; }
   .icons__row { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 1.4rem; }
@@ -304,12 +298,45 @@ body.show-nav .pnav { opacity: 1; pointer-events: auto; }
   .grain, .hero__cue i, .loader .star { animation: none; }
   .stitch-copy .tc { opacity: 1; }
   .steps-pin, .icons-pin, .stitch-pin { height: auto; padding-block: 3rem; }
-  .steps-stage, .al-pin .steps-stage { height: auto; }
+  .steps-stage { height: auto; }
   .seq-stage { height: min(70svh, 600px); }
   .frame { position: static; opacity: 1; transform: none; margin-bottom: 2rem; }
-  .steps-text, .al-pin .steps-text, .years__text { height: auto; }
+  .steps-text, .years__text { height: auto; }
   .steps-text li, .years__text li { position: static; opacity: 1; transform: none; margin-bottom: 1.6rem; pointer-events: auto; }
   .odo { display: none; }
   .years__text .sr { position: static; width: auto; height: auto; clip-path: none; display: block; font: 600 2.4rem/1 var(--sans); margin-bottom: .4rem; }
   .drift { overflow-x: auto; }
+}
+
+/* ---------- Al-Alamain process: a notebook, pictures held beside the text ---------- */
+.al-notes { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); padding: 0 var(--gut) 0 var(--left); }
+.al-sticky { position: sticky; top: 12svh; height: 76svh; }
+.al-stage { position: relative; height: 100%; }
+.al-stage .frame { position: absolute; inset: 0; opacity: 0; transform: none; transition: opacity .45s ease; }
+.al-stage .frame.on { opacity: 1; }
+.al-steps { list-style: none; margin: 0; padding: 0; }
+.al-steps > li { min-height: 78svh; display: flex; flex-direction: column; justify-content: center; opacity: .28; transition: opacity .45s ease; }
+.al-steps > li.on { opacity: 1; }
+.al-steps > li > .frame { display: none; }
+.al-steps > li.rise > .frame, .al-steps > li.rise > .al-txt { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.al-steps > li.rise.seen > .frame, .al-steps > li.rise.seen > .al-txt { opacity: 1; transform: none; }
+.al-steps > li.rise.seen > .al-txt { transition-delay: .08s; }
+.al-txt .step-label { display: flex; gap: .9rem; align-items: baseline; font: 600 .95rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--acc-t); margin-bottom: 1rem; }
+.al-txt .step-label i { font-style: normal; color: var(--mute); font-weight: 500; }
+.al-txt h4 { font: 500 clamp(1.7rem, 2.8vw, 2.6rem)/1.1 var(--sans); letter-spacing: -.035em; margin-bottom: 1rem; }
+.al-txt p { font-size: clamp(1.05rem, 1.3vw, 1.2rem); color: var(--mute); max-width: 40ch; }
+@media (max-width: 900px) {
+  .al-notes { display: block; padding: 0 var(--gut); }
+  .al-sticky { display: none; }
+  .al-steps > li { min-height: 0; opacity: 1; padding: 2.4rem 0; }
+  .al-steps > li > .frame { display: flex; position: static; margin-bottom: 1.4rem; }
+  .al-steps > li:not(.rise) > .frame { opacity: 1; transform: none; }
+  .al-steps > li > .frame.f-two figure img { max-height: none; }
+  .al-txt h4 { font-size: 1.45rem; margin-bottom: .6rem; }
+  .al-txt p { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .al-steps > li { opacity: 1; }
+  .al-sticky { display: none; }
+  .al-steps > li > .frame { display: flex; margin-bottom: 1.4rem; }
 }
