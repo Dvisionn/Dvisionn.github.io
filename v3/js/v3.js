@@ -9,6 +9,11 @@ gsap.defaults({ overwrite: 'auto' });
 // on phones the address bar hides and shows while scrolling, which changes the window height;
 // recalculating every pinned section at that moment makes content jump and overlap, so skip it
 ScrollTrigger.config({ ignoreMobileResize: true });
+// a refresh always starts at the top, not where the visitor left off
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+ScrollTrigger.clearScrollMemory('manual');
+window.scrollTo(0, 0);
+addEventListener('pageshow', e => { if (e.persisted) window.scrollTo(0, 0); });
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -68,6 +73,8 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   if (lenis) lenis.scrollTo(t, { duration: 1.6, onComplete: end });
   else { t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); setTimeout(end, 1800); }
 }));
+
+if (isTouch) $$('.reels a').forEach(a => a.removeAttribute('target'));
 
 /* ---------------------------------------------------------- cursor */
 if (!isTouch) {
@@ -215,6 +222,7 @@ function touchStepper(trigger, count, go, getCur) {
   };
   const engage = i => {
     if (held || window.__jumping) return;
+    if (window.scrollY > st.end + 40 || window.scrollY < st.start - 40) return;   // jumped past it
     held = true; go(i, i ? -1 : 1);
     if (lenis) lenis.stop();
     window.scrollTo(0, yAt(i));
@@ -245,6 +253,30 @@ function touchStepper(trigger, count, go, getCur) {
     onLeaveBack: () => { if (!held) go(0, -1); }
   });
 }
+/* Scroll-linked steps: the block is pinned and everything moves exactly with the scroll,
+   fast or slow, instead of waiting for a gesture to trigger the next step.
+   f runs from 0 to count - 1; each step rests fully visible around its whole number. */
+const ease = x => x * x * (3 - 2 * x);
+const rest = f => { const i = Math.floor(f), x = f - i; return i + ease(clamp((x - 0.28) / 0.44, 0, 1)); };
+function scrubSteps(trigger, count, onF, per) {
+  per = per || (isTouch ? 1.0 : 0.9);
+  onF(0);
+  if (reduce) return;
+  $(trigger).classList.add('scrubbed');
+  ScrollTrigger.create({
+    trigger, start: 'top top', end: () => '+=' + Math.round(innerHeight * per * (count - 1)), pin: true, invalidateOnRefresh: true,
+    onUpdate: s => onF(s.progress * (count - 1))
+  });
+}
+// fades each item in and out around its own step: full between -0.3 and 0.3, gone by 0.5
+function scrubShow(items, f, shift = 32) {
+  items.forEach((el, i) => {
+    const d = f - i, o = clamp((0.5 - Math.abs(d)) / 0.2, 0, 1);
+    el.style.opacity = o;
+    el.style.transform = o >= 1 ? 'none' : `translateY(${(-d * shift * 2).toFixed(1)}px)`;
+    el.classList.toggle('on', o > 0.5);
+  });
+}
 const toggleOn = (list, i) => list.forEach((el, j) => el.classList.toggle('on', j === i));
 
 /* ---------------------------------------------------------- Sequoia: 3D box from the dieline */
@@ -253,10 +285,12 @@ function sequoiaBox() {
   const steps = $$('.seq-pin .steps-text li');
   const state = { rx: 0, tx: 0, ry: -0.55, ty: -0.55, intro: 0 };
   let dirty = true;
-  stepper('.seq-pin', 4, i => {
-    toggleOn(steps, i);
-    state.tx = -i * Math.PI / 2;
-    state.ty = -0.55 + Math.sin(i / 3 * Math.PI) * 0.35;
+  scrubSteps('.seq-pin', 4, f => {
+    scrubShow(steps, f);
+    const r = rest(f);
+    state.tx = -r * Math.PI / 2;
+    state.ty = -0.55 + Math.sin(r / 3 * Math.PI) * 0.35;
+    dirty = true;
   });
 
   let renderer;
@@ -294,7 +328,7 @@ function sequoiaBox() {
     if (!visible && !dirty) return;
     dirty = false;
     const t = performance.now() / 1000;
-    const k = reduce ? 1 : 0.14;
+    const k = reduce ? 1 : 0.22;
     state.rx += (state.tx - state.rx) * k;
     state.ry += (state.ty - state.ry) * k;
     pivot.rotation.x = state.rx + mouse.y * 0.3;
@@ -416,7 +450,7 @@ function darb() {
 function alamain() {
   const frames = $$('.al-stage .frame');
   const texts = $$('.al-pin .steps-text li');
-  stepper('.al-pin', texts.length, i => { toggleOn(frames, i); toggleOn(texts, i); });
+  scrubSteps('.al-pin', texts.length, f => { scrubShow(frames, f, 24); scrubShow(texts, f); });
 }
 
 /* ---------------------------------------------------------- Wedding: stitch the tatreez */
@@ -530,6 +564,8 @@ loader().then(() => {
     gsap.from('.hero__foot', { opacity: 0, y: 20, duration: 1, delay: 1 });
   }
   ScrollTrigger.refresh();
+  window.scrollTo(0, 0);
+  if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
 });
 addEventListener('load', () => ScrollTrigger.refresh());
 let rt;

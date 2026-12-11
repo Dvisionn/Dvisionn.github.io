@@ -225,6 +225,7 @@ body.show-nav .pnav { opacity: 1; pointer-events: auto; }
 .frame { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 1.2rem; opacity: 0; transform: translateY(24px); transition: opacity .55s var(--ease), transform .55s var(--ease); }
 .frame.on { opacity: 1; transform: none; }
 .frame figure { margin: 0; }
+.scrubbed .steps-text li, .scrubbed .frame { transition: none; will-change: opacity, transform; }
 .frame figcaption { font-size: .85rem; }
 .f-one figure { width: min(100%, 600px); }
 .f-two { flex-direction: column; flex-wrap: nowrap; }
